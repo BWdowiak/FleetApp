@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<div class="p-5 mb-4 bg-primary text-white rounded-3 shadow">
+    <div class="container-fluid py-3">
+        <h1 class="display-4 fw-bold">Witaj w Fl33tApp!</h1>
+        <p class="col-md-8 fs-4">
+            Twój nowoczesny system zarządzania flotą samochodową.
+        </p>
+        <hr class="my-4 bg-white opacity-100" />
+        
+        <p class="fs-3">
+            Aktualnie posiadamy w ofercie: 
+            <span class="badge bg-light text-dark fw-bold px-3 py-2 rounded-pill">@ViewBag.LiczbaAut</span> 
+            pojazdów gotowych do drogi.
+        </p>
+        
+        <a asp-controller="Pojazdy" asp-action="Index" class="btn btn-light btn-lg fw-bold mt-3">
+            Zobacz ofertę &raquo;
+        </a>
+    </div>
+</div>
+
+<div class="row align-items-stretch">
+    
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center d-flex flex-column justify-content-center p-4">
+                <div class="mb-3 text-primary display-4">
+                    🚗 </div>
+                <h3 class="card-title fw-bold">Nasza Flota</h3>
+                <p class="card-text text-muted">
+                    Przeglądaj dostępne samochody, sprawdzaj ich specyfikację (spalanie, kolor, typ) i wynajmij wymarzone auto w kilka minut.
+                </p>
+                <a asp-controller="Pojazdy" asp-action="Index" class="btn btn-outline-primary mt-auto stretched-link fw-bold">
+                    Przejdź do Floty
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center d-flex flex-column justify-content-center p-4">
+                <div class="mb-3 text-success display-4">
+                    👤 </div>
+                <h3 class="card-title fw-bold">Twój Profil</h3>
+                
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <p class="card-text text-muted">
+                        Zarządzaj swoim kontem, sprawdzaj historię wypożyczeń i edytuj swoje dane osobowe.
+                    </p>
+                    <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-outline-success mt-auto stretched-link fw-bold">
+                        Zarządzaj Profilem
+                    </a>
+                }
+                else
+                {
+                    <p class="card-text text-muted">
+                        Zaloguj się, aby uzyskać dostęp do pełnych funkcji, historii zamówień i ustawień konta.
+                    </p>
+                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-success mt-auto stretched-link fw-bold">
+                        Zaloguj się
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center d-flex flex-column justify-content-center p-4">
+                <div class="mb-3 text-danger display-4">
+                    📊 </div>
+                <h3 class="card-title fw-bold">Raporty</h3>
+                <p class="card-text text-muted">
+                    Analizuj stan floty, wartość pojazdów, auta w serwisie oraz generuj podsumowania kosztów.
+                </p>
+                <a asp-controller="Raporty" asp-action="Index" class="btn btn-outline-danger mt-auto stretched-link fw-bold">
+                    Zobacz Statystyki
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,60 @@
+@model FleetApp1.Models.Pojazd
+
+@{
+    ViewData["Title"] = "Szczegóły pojazdu";
+}
+
+<h1>Szczegóły pojazdu</h1>
+
+<div class="card shadow mt-4">
+    <div class="card-header bg-primary text-white">
+        <h3 class="mb-0">@Model.Marka @Model.Model</h3>
+    </div>
+    <div class="card-body">
+        <dl class="row fs-5"> <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Marka)</dt>
+            <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.Marka)</dd>
+
+            <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Model)</dt>
+            <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.Model)</dd>
+
+            <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Typ)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Typ)</dd>
+
+            <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Kolor)</dt>
+            <dd class="col-sm-8">
+                @Html.DisplayFor(model => model.Kolor)
+            </dd>
+
+            <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.RokProdukcji)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.RokProdukcji)</dd>
+
+            <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Przebieg)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Przebieg) km</dd>
+
+            <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Spalanie)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Spalanie) l/100km</dd>
+
+            <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Cena)</dt>
+            <dd class="col-sm-8 text-success fw-bold">@Html.DisplayFor(model => model.Cena) zł</dd>
+
+            <dt class="col-sm-4 text-muted">Status</dt>
+            <dd class="col-sm-8">
+                @if (Model.WSerwisie) { 
+                    <span class="badge bg-danger">W Serwisie</span> 
+                } else { 
+                    <span class="badge bg-success">Dostępny</span> 
+                }
+            </dd>
+
+            <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.Firma)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Firma.Nazwa)</dd>
+        </dl>
+    </div>
+    <div class="card-footer text-end">
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning me-2">Edytuj</a>
+        }
+        <a asp-action="Index" class="btn btn-secondary">Wróć do listy</a>
+    </div>
+</div>

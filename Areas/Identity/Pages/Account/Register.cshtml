@@ -1,0 +1,77 @@
+@page
+@model FleetApp1.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Rejestracja";
+}
+
+<h1 class="text-center">@ViewData["Title"]</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <form asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <h4 class="text-center">Utwórz nowe konto.</h4>
+            <hr />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.Email"></label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.Password"></label>
+                <input asp-for="Input.Password" class="form-control" id="passwordInput" />
+                
+                <div class="card mt-2 bg-light">
+                    <div class="card-body py-2">
+                        <small class="text-muted">Wymagania hasła:</small>
+                        <ul id="password-criteria" class="list-unstyled mb-0 mt-1" style="font-size: 0.9em;">
+                            <li id="rule-length" class="text-danger">❌ Minimum 6 znaków</li>
+                            <li id="rule-digit" class="text-danger">❌ Przynajmniej jedna cyfra (0-9)</li>
+                            <li id="rule-upper" class="text-danger">❌ Przynajmniej jedna duża litera (A-Z)</li>
+                            <li id="rule-special" class="text-danger">❌ Przynajmniej jeden znak specjalny (!?@@#)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Input.ConfirmPassword"></label>
+                <input asp-for="Input.ConfirmPassword" class="form-control" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+            
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">Zarejestruj się</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById("passwordInput").addEventListener("keyup", function() {
+            var val = this.value;
+
+            function check(id, condition) {
+                var el = document.getElementById(id);
+                if (condition) {
+                    el.classList.remove("text-danger");
+                    el.classList.add("text-success");
+                    el.innerHTML = "✅ " + el.innerText.substring(2);
+                } else {
+                    el.classList.remove("text-success");
+                    el.classList.add("text-danger");
+                    el.innerHTML = "❌ " + el.innerText.substring(2);
+                }
+            }
+
+            check("rule-length", val.length >= 6);
+            check("rule-digit", /\d/.test(val));
+            check("rule-upper", /[A-Z]/.test(val));
+            check("rule-special", /[^a-zA-Z0-9]/.test(val));
+        });
+    </script>
+}

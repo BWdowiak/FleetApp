@@ -1,0 +1,165 @@
+@model FleetApp1.Models.Pojazd
+
+@{
+    ViewData["Title"] = "Wynajmij Pojazd";
+}
+
+<div class="container mt-4">
+    @if (ViewBag.Blad != null)
+    {
+        <div class="alert alert-danger text-center">
+            @ViewBag.Blad
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Szczegóły pojazdu</h4>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-3">@Model.Marka @Model.Model</h2>
+                    
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Rok produkcji</span>
+                            <span class="fw-bold">@Model.RokProdukcji</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Typ nadwozia</span>
+                            <span class="fw-bold">@Model.Typ</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Kolor</span>
+                            <span class="fw-bold">@Model.Kolor</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Przebieg</span>
+                            <span class="fw-bold">@Model.Przebieg km</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Spalanie</span>
+                            <span class="fw-bold">@Model.Spalanie l/100km</span>
+                        </li>
+                    </ul>
+
+                    <hr />
+                    <div class="text-center">
+                        <p class="text-muted mb-1">Cena za dobę</p>
+                        <h2 class="text-success"><span id="cenaBaza">@Model.Cena</span> zł</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <a asp-action="Index" class="btn btn-secondary w-100">Anuluj i wróć</a>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Wybierz termin wynajmu</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="PotwierdzWynajem" method="post" id="formWynajmu">
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        <div class="form-group mb-4">
+                            <label class="control-label fw-bold mb-2">📅 Data odbioru:</label>
+                            <input type="date" name="dataOd" id="dataOd" class="form-control form-control-lg" required />
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="control-label fw-bold mb-2">📅 Data zwrotu:</label>
+                            <input type="date" name="dataDo" id="dataDo" class="form-control form-control-lg" required />
+                        </div>
+
+                        <div class="alert alert-light border text-center p-4 mb-4">
+                            <h5>Podsumowanie kosztów</h5>
+                            <p class="mb-1 fs-5">Ilość dni: <strong id="liczbaDni" class="text-primary">0</strong></p>
+                            <hr class="w-50 mx-auto border-secondary">
+                            <h3 class="text-dark">Razem: <span id="suma" class="text-success">0,00</span> zł</h3>
+                            
+                            <p id="bladDaty" class="text-danger mt-2 fw-bold" style="display:none;">Data odbioru nie może być z przeszłości!</p>
+                        </div>
+
+                        <button type="submit" id="btnPotwierdz" class="btn btn-primary btn-lg w-100 py-3 fw-bold" disabled>Wybierz daty</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const inputOd = document.getElementById('dataOd');
+    const inputDo = document.getElementById('dataDo');
+    const spanDni = document.getElementById('liczbaDni');
+    const spanSuma = document.getElementById('suma');
+    const btnSubmit = document.getElementById('btnPotwierdz');
+    const bladInfo = document.getElementById('bladDaty');
+    
+    // Minimalna data = dzisiaj
+    const dzis = new Date().toISOString().split('T')[0];
+    inputOd.setAttribute('min', dzis);
+    inputDo.setAttribute('min', dzis);
+
+    let cenaTekst = document.getElementById('cenaBaza').innerText;
+    let cenaZaDobe = parseFloat(cenaTekst.replace(',', '.'));
+
+    function przelicz() {
+        const d1 = new Date(inputOd.value);
+        const d2 = new Date(inputDo.value);
+        const dataDzis = new Date();
+        dataDzis.setHours(0,0,0,0); 
+
+        bladInfo.style.display = 'none';
+        btnSubmit.disabled = true;
+        btnSubmit.innerText = "Wybierz poprawne daty";
+
+        if (!inputOd.value || !inputDo.value) return;
+
+        if (d1 < dataDzis) {
+            bladInfo.innerText = "Nie możesz wynająć auta z przeszłości!";
+            bladInfo.style.display = 'block';
+            return;
+        }
+
+        if (d2 < d1) {
+            bladInfo.innerText = "Data zwrotu nie może być wcześniejsza niż data odbioru!";
+            bladInfo.style.display = 'block';
+            return;
+        }
+
+        const diffTime = Math.abs(d2 - d1);
+        let dni = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        
+        if (dni < 1) dni = 1;
+
+        const total = dni * cenaZaDobe;
+
+        spanDni.innerText = dni;
+        spanSuma.innerText = total.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        
+        btnSubmit.disabled = false;
+        btnSubmit.innerText = "Potwierdź rezerwację";
+    }
+
+    inputOd.addEventListener('change', przelicz);
+    inputDo.addEventListener('change', przelicz);
+</script>
+
+<style>
+    /* Ta reguła działa tylko gdy włączony jest tryb ciemny */
+    body.dark-mode .alert-light {
+        background-color: #2b2b2b; /* Ciemnoszary */
+        color: #fff;               /* Biały tekst */
+        border-color: #444;        /* Ciemna ramka */
+    }
+    
+    /* Naprawa koloru nagłówka "Razem" w trybie ciemnym wewnątrz alertu */
+    body.dark-mode .alert-light .text-dark {
+        color: #fff !important;
+    }
+</style>

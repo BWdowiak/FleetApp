@@ -1,0 +1,134 @@
+@{
+    ViewData["Title"] = "Raporty i Statystyki";
+    // Pobieramy ranking z ViewBag (rzutowanie na typ dynamiczny)
+    var ranking = ViewBag.MarkiRanking as IEnumerable<dynamic>;
+    int maxIlosc = ranking != null && ranking.Any() ? ranking.First().Ilosc : 1;
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4 fw-bold text-primary">Raporty i Statystyki</h1>
+    <p class="text-muted">Podgląd stanu Twojej floty w czasie rzeczywistym</p>
+</div>
+
+<hr />
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow-sm h-100 border-primary">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Wszystkie Pojazdy</h5>
+                <h1 class="display-4 fw-bold">@ViewBag.LacznaIlosc</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow-sm h-100 border-success">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Dostępne</h5>
+                <h1 class="display-4 fw-bold text-success">@ViewBag.Dostepne</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow-sm h-100 border-danger">
+            <div class="card-body">
+                <h5 class="card-title text-muted">W Serwisie</h5>
+                <h1 class="display-4 fw-bold text-danger">@ViewBag.WSerwisie</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow-sm h-100 border-warning">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Współpracujące Firmy</h5>
+                <h1 class="display-4 fw-bold text-warning">@ViewBag.LiczbaFirm</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Ciekawostki o flocie</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>🛣️ Średni przebieg floty</span>
+                        <span class="fw-bold">@ViewBag.SredniPrzebieg km</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>💎 Najdroższe (Premium)</span>
+                        <span class="fw-bold text-end">
+                            @ViewBag.NajdrozszeAuto<br>
+                            <small class="text-success">@ViewBag.NajdrozszeCena.ToString("N2") zł/doba</small>
+                        </span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>💰 Najtańsza opcja</span>
+                        <span class="fw-bold text-end">
+                            @ViewBag.NajtanszeAuto<br>
+                            <small class="text-success">@ViewBag.NajtanszeCena.ToString("N2") zł/doba</small>
+                        </span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>✨ Najnowszy model</span>
+                        <span class="fw-bold text-end">
+                            @ViewBag.NajnowszeAuto<br>
+                            <small class="text-muted">Rocznik: @ViewBag.NajnowszeRok</small>
+                        </span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>🍃 Najbardziej wydajne (EKO)</span>
+                        <span class="fw-bold text-end">
+                            @ViewBag.EkoAuto<br>
+                            <small class="text-success">@ViewBag.EkoSpalanie l/100km</small>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">🏆 Struktura Floty (Popularne Marki)</h5>
+            </div>
+            <div class="card-body">
+                @if (ranking != null && ranking.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var item in ranking)
+                        {
+                            // Obliczanie szerokości paska (procentowo)
+                            var width = (item.Ilosc * 100) / maxIlosc;
+                            
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="fw-bold">@item.Nazwa</span>
+                                    <span class="badge bg-primary rounded-pill">@item.Ilosc szt.</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-info" role="progressbar" style="width: @width%" 
+                                         aria-valuenow="@item.Ilosc" aria-valuemin="0" aria-valuemax="@maxIlosc"></div>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <div class="text-center p-4 text-muted">
+                        <p>Brak danych o pojazdach.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

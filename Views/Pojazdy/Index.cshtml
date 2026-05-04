@@ -1,0 +1,90 @@
+@model IEnumerable<FleetApp1.Models.Pojazd>
+
+@{
+    ViewData["Title"] = "Lista Pojazdów";
+}
+
+<h1 class="text-primary fw-bold">Lista Pojazdów</h1>
+
+<p>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary">Dodaj nowy pojazd</a>
+    }
+</p>
+
+<table class="table table-striped table-hover">
+    <thead class="table-primary">
+        <tr>
+            <th>Marka</th>
+            <th>Model</th>
+            
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewBag.RokSort" class="text-decoration-none text-reset">
+                    Rok ↕
+                </a>
+            </th>
+            
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewBag.PrzebiegSort" class="text-decoration-none text-reset">
+                    Przebieg ↕
+                </a>
+            </th>
+            
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewBag.CenaSort" class="text-decoration-none text-reset">
+                    Cena (doba) ↕
+                </a>
+            </th>
+
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewBag.SpalanieSort" class="text-decoration-none text-reset">
+                    Spalanie ↕
+                </a>
+            </th>
+
+            <th>Firma</th>
+            <th>Status</th>
+            <th>Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Marka)</td>
+            <td>@Html.DisplayFor(modelItem => item.Model)</td>
+            <td>@Html.DisplayFor(modelItem => item.RokProdukcji)</td>
+            <td>@Html.DisplayFor(modelItem => item.Przebieg) km</td>
+            <td>@Html.DisplayFor(modelItem => item.Cena) zł</td>
+            <td>@Html.DisplayFor(modelItem => item.Spalanie) l</td> 
+            <td>@Html.DisplayFor(modelItem => item.Firma.Nazwa)</td>
+            
+            <td>
+                @if (item.WSerwisie)
+                {
+                    <span class="badge bg-danger">W NAPRAWIE</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">DOSTĘPNY</span>
+                }
+            </td>
+
+            <td>
+                @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin") && !item.WSerwisie)
+                {
+                     <a asp-action="Wynajmij" asp-route-id="@item.Id" class="btn btn-sm btn-success">Wynajmij</a>
+                }
+
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Szczegóły</a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edytuj</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Usuń</a>
+                }   
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Potwierdzenie Wynajmu";
+}
+
+<div class="container mt-5">
+    
+    <div class="card shadow-lg border-primary mb-3">
+        
+        <div class="card-header bg-primary text-white text-center py-4">
+            <h1 class="display-5 fw-bold">🎉 Gratulacje!</h1>
+            <p class="mb-0 fs-5">Twój wynajem został potwierdzony.</p>
+        </div>
+        
+        <div class="card-body p-5">
+            
+            <div class="row">
+                <div class="col-md-6 border-end">
+                    <h3 class="text-muted mb-4">Szczegóły rezerwacji</h3>
+                    <div class="fs-5">
+                        <p>📅 Odbiór: <strong class="text-primary">@ViewBag.DataOd</strong></p>
+                        <p>📅 Zwrot: <strong class="text-primary">@ViewBag.DataDo</strong></p>
+                        <p>⏱️ Czas trwania: <strong>@ViewBag.Dni dni</strong></p>
+                    </div>
+                    
+                    <div class="alert alert-primary mt-4 text-center">
+                        <small>Całkowity koszt do zapłaty:</small><br>
+                        <span class="fw-bold display-6">@ViewBag.Koszt.ToString("N2") zł</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 ps-md-5">
+                    <h3 class="text-muted mb-4">Wynajęty pojazd</h3>
+                    <h2 class="text-primary fw-bold">@ViewBag.Marka @ViewBag.Model</h2>
+                    
+                    <ul class="list-unstyled mt-3 fs-5">
+                        <li class="mb-2">🚗 <strong>Typ:</strong> @ViewBag.Typ</li>
+                        <li class="mb-2">🎨 <strong>Kolor:</strong> @ViewBag.Kolor</li>
+                        <li class="mb-2">⚙️ <strong>Rok:</strong> @ViewBag.Rok</li>
+                        <li class="mb-2">🛣️ <strong>Przebieg:</strong> @ViewBag.Przebieg km</li>
+                        <li class="mb-2">⛽ <strong>Spalanie:</strong> @ViewBag.Spalanie l/100km</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-footer text-muted text-center py-3">
+            <a asp-action="Index" class="btn btn-primary btn-lg px-5">Wróć do listy pojazdów</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 1. Ramka karty (Border) */
+    /* W jasnym trybie jest niebieska (przez bootstrap), w ciemnym wymuszamy żółty */
+    body.dark-mode .border-primary {
+        border-color: #ffc107 !important;
+    }
+
+    /* 2. Alert z ceną */
+    body.dark-mode .alert-primary {
+        background-color: #2b2b2b; /* Ciemne tło alertu */
+        color: #ffc107;            /* Żółty tekst */
+        border-color: #ffc107;     /* Żółta ramka alertu */
+    }
+    
+    /* 3. Napisy wewnątrz alertu */
+    body.dark-mode .alert-primary .text-primary {
+        color: #ffc107 !important;
+    }
+</style>

@@ -1,0 +1,92 @@
+@model FleetApp1.Models.Pojazd
+
+@{
+    ViewData["Title"] = "Dodaj pojazd";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; 
+}
+
+<h1>Dodaj nowy pojazd</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Marka" class="control-label"></label>
+                <input asp-for="Marka" class="form-control" placeholder="np. Audi" />
+                <span asp-validation-for="Marka" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Model" class="control-label"></label>
+                <input asp-for="Model" class="form-control" placeholder="np. A4" />
+                <span asp-validation-for="Model" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-2">
+                    <label asp-for="Typ" class="control-label"></label>
+                    <input asp-for="Typ" class="form-control" placeholder="np. Sedan" />
+                    <span asp-validation-for="Typ" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-2">
+                    <label asp-for="Kolor" class="control-label"></label>
+                    <input asp-for="Kolor" class="form-control" placeholder="np. Czarny" />
+                    <span asp-validation-for="Kolor" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-2">
+                    <label asp-for="Przebieg" class="control-label"></label>
+                    <input asp-for="Przebieg" class="form-control" />
+                    <span asp-validation-for="Przebieg" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-2">
+                    <label asp-for="Spalanie" class="control-label"></label>
+                    <input asp-for="Spalanie" class="form-control" type="text" placeholder="np. 6,5" />
+                    <span asp-validation-for="Spalanie" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="RokProdukcji" class="control-label"></label>
+                <input asp-for="RokProdukcji" class="form-control" />
+                <span asp-validation-for="RokProdukcji" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Cena" class="control-label"></label>
+                <input asp-for="Cena" class="form-control" type="text" placeholder="150,00" />
+                <span asp-validation-for="Cena" class="text-danger"></span>
+            </div>
+
+            <div class="form-group form-check mb-2">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="WSerwisie" /> @Html.DisplayNameFor(model => model.WSerwisie)
+                </label>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FirmaId" class="control-label">Firma</label>
+                <select asp-for="FirmaId" class ="form-control" asp-items="ViewBag.FirmaId"></select>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Utwórz" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Wróć</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        // Wyłączenie walidacji przeglądarki dla liczb (żeby akceptowało przecinki)
+        $.validator.methods.number = function (value, element) { return true; }
+        $.validator.methods.range = function (value, element, param) { return true; }
+    </script>
+}

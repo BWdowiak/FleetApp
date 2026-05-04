@@ -1,0 +1,287 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Ustawienia domyślne stopki (Tryb Jasny) */
+footer {
+    color: #6c757d; 
+}
+
+/* --- KONFIGURACJA TRYBU CIEMNEGO --- */
+
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+/* --- NAPRAWA TEKSTU PRZYGASZONEGO (TEXT-MUTED) --- */
+body.dark-mode .text-muted {
+    color: #adb5bd !important;
+}
+
+/* KARTY */
+body.dark-mode .card {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border: 1px solid #444;
+}
+body.dark-mode .card-header {
+    border-bottom: 1px solid #ffc107;
+}
+body.dark-mode .card-footer {
+    background-color: #252525;
+    border-top: 1px solid #444;
+}
+body.dark-mode .list-group-item {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+/* KOLORY PRIMARY -> YELLOW */
+body.dark-mode .bg-primary {
+    background-color: #000000 !important;
+    color: #ffc107 !important;
+    border-bottom: 2px solid #ffc107;
+}
+
+/* Przycisk Primary - ŻÓŁTY */
+body.dark-mode .btn-primary {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000000;
+    font-weight: bold;
+}
+body.dark-mode .btn-primary:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+
+body.dark-mode .text-primary {
+    color: #ffc107 !important;
+}
+
+/* LINKI OGÓLNE (Tekstowe) - ŻÓŁTE */
+body.dark-mode a:not(.btn) {
+    color: #ffc107;
+}
+body.dark-mode a:not(.btn):hover {
+    color: #e0a800;
+}
+
+/* --- NAPRAWA TABELI --- */
+body.dark-mode .table,
+body.dark-mode .table > tbody > tr,
+body.dark-mode .table > tbody > tr > td,
+body.dark-mode .table > thead > tr > th {
+    background-color: transparent !important;
+    color: #e0e0e0 !important;
+    border-color: #444;
+}
+
+body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #e0e0e0 !important;
+    box-shadow: none;
+}
+
+body.dark-mode .table-hover > tbody > tr:hover > * {
+    background-color: rgba(255, 193, 7, 0.15) !important;
+    color: #fff !important;
+}
+
+body.dark-mode .table-dark {
+    background-color: #000;
+    color: #ffc107;
+    border-color: #ffc107;
+}
+
+/* --- NAPRAWA NAGŁÓWKA TABELI (Marka, Model...) --- */
+body.dark-mode .table-primary {
+    background-color: #000000 !important;
+    color: #ffc107 !important;
+    border-color: #ffc107 !important;
+    --bs-table-bg: #000000;
+    --bs-table-color: #ffc107;
+}
+body.dark-mode .table-primary th {
+    color: #ffc107 !important;
+    border-bottom: 2px solid #ffc107 !important;
+}
+
+
+/* --- PRZYCISKI AKCJI --- */
+body.dark-mode .btn-info {
+    color: #fff !important;
+    background-color: #0dcaf0;
+    border-color: #0dcaf0;
+}
+
+body.dark-mode .btn-success {
+    color: #fff !important;
+    background-color: #198754;
+    border-color: #198754;
+}
+
+body.dark-mode .btn-danger {
+    color: #fff !important;
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+body.dark-mode .btn-warning {
+    color: #000 !important;
+}
+
+/* FORMULARZE */
+body.dark-mode .form-control, 
+body.dark-mode .form-select {
+    background-color: #2b2b2b;
+    border-color: #444;
+    color: #fff;
+}
+body.dark-mode .form-control:focus {
+    background-color: #333;
+    border-color: #ffc107;
+    color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+}
+
+/* NAVBAR W TRYBIE CIEMNYM */
+body.dark-mode nav.navbar {
+    background-color: #000000 !important;
+    border-bottom: 1px solid #ffc107;
+}
+body.dark-mode .navbar-brand, 
+body.dark-mode .nav-link {
+    color: #ffc107 !important;
+}
+body.dark-mode .navbar-toggler {
+    border-color: #ffc107;
+}
+body.dark-mode .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 193, 7, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* FOOTER W TRYBIE CIEMNYM */
+body.dark-mode footer {
+    border-top: 1px solid #ffc107 !important;
+    background-color: #000000;
+}
+body.dark-mode footer a {
+    color: #ffc107 !important;
+}
+
+/* --- NAPRAWA STRONY SUKCESU I WYNAJMU (Alerts & Borders) --- */
+body.dark-mode .border-primary {
+    border-color: #ffc107 !important;
+}
+body.dark-mode .alert-primary {
+    background-color: #2b2b2b;
+    color: #ffc107;
+    border-color: #ffc107;
+}
+body.dark-mode .alert-primary .text-primary {
+    color: #ffc107 !important;
+}
+body.dark-mode .alert-light {
+    background-color: #2b2b2b;
+    color: #fff;
+    border-color: #444;
+}
+body.dark-mode .alert-light .text-dark {
+    color: #fff !important;
+}
+
+/* --- NAPRAWA STRONY GŁÓWNEJ (Hero Section) --- */
+body.dark-mode .badge.bg-light {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+
+body.dark-mode .btn-light {
+    background-color: #ffc107 !important;
+    border-color: #ffc107 !important;
+    color: #000 !important;
+    font-weight: bold;
+}
+body.dark-mode .btn-light:hover {
+    background-color: #e0a800 !important;
+    border-color: #d39e00 !important;
+}
+
+/* --- NAPRAWA PROFILU (NAV PILLS) --- */
+body.dark-mode .nav-pills .nav-link.active,
+body.dark-mode .nav-pills .show > .nav-link {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+body.dark-mode .nav-pills .nav-link {
+    color: #e0e0e0 !important;
+}
+body.dark-mode .nav-pills .nav-link:hover {
+    color: #ffc107 !important;
+}
+
+
+/* --- SEKCJA: POWIĘKSZENIE PASKA I NAPISÓW --- */
+
+nav.navbar {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+}
+
+.navbar-brand {
+    font-size: 2.2rem !important;
+    font-weight: bold;
+    margin-right: 2rem;
+}
+
+.navbar-nav .nav-link {
+    font-size: 1.4rem !important;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.navbar .btn {
+    font-size: 1.1rem !important;
+    padding: 0.5rem 1.2rem !important;
+}
+
+.navbar-nav .nav-link.text-dark {
+    font-size: 1.4rem !important;
+}
+
+/* --- NAPRAWA PASKÓW POSTĘPU (PROGRESS BARS) --- */
+
+/* Tło całego paska w trybie ciemnym */
+body.dark-mode .progress {
+    background-color: #333 !important;
+}
+
+/* Zmiana koloru wypełnienia (nawet jeśli ma klasę bg-info) na żółty */
+body.dark-mode .progress-bar, 
+body.dark-mode .progress-bar.bg-info {
+    background-color: #ffc107 !important;
+    color: #000 !important; /* Tekst wewnątrz paska (jeśli istnieje) będzie czarny */
+}
